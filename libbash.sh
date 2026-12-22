@@ -2001,7 +2001,7 @@ lb_df_fstype() {
 			;;
 
 		*)
-			if command -v lsblk ; then
+			if command -v lsblk &> /dev/null ; then
 				# get device
 				local device=$(df --output=source "$*" 2> /dev/null | tail -n 1)
 				[ -n "$device" ] || return 3
@@ -2555,7 +2555,7 @@ $t"
 		local c
 		for c in ${email_commands[@]} ; do
 			# test command
-			if command -v "$c" ; then
+			if command -v "$c" &> /dev/null ; then
 				# skip if old version of mail command
 				if [ "$c" = /usr/bin/mail ] && ! /usr/bin/mail --version &> /dev/null ; then
 					continue
