@@ -1,6 +1,10 @@
 # Changelog
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+# 1.26.1 (2026-12-22)
+## Bugfixes
+- Hide `command -v` output results. This bug had side effects on `lb_df_fstype` results.
+
 # 1.26.0 (2026-10-12)
 ## New features
 - New function `lb_run_to_log` to put a command result into the log file
