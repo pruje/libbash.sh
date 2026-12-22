@@ -128,7 +128,7 @@ lbg__run_dbus() {
 			return
 		else
 			# root: search for an active user
-			if lb_command_exists loginctl && lb_command_exists sudo ; then
+			if command -v loginctl &> /dev/null && command -v sudo &> /dev/null ; then
 				for uid in $(loginctl list-users --no-legend | grep -Ew 'active$' | grep -Ewv 'gdm|lightdm|plasmalogin|sddm|root' | awk '{print $1}') ; do
 					if [ -e "/run/user/$uid/bus" ] ; then
 						sudo -u "#$uid" DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$uid/bus" "$@"

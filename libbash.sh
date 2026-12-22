@@ -2431,12 +2431,13 @@ lb_generate_password() {
 	for i in $(seq 1 10) ; do
 
 		# generate password
-		if lb_command_exists openssl ; then
+		if command -v openssl &> /dev/null ; then
 			# with openssl random command; filter alphanumeric characters only
 			password=$(openssl rand -base64 48 | tr -dc '[:alnum:]')
 		else
 			# test md5 and base64
-			lb_command_exists $hasher base64 || return 2
+			command -v $hasher &> /dev/null || return 2
+			command -v base64 &> /dev/null || return 2
 
 			# print date timestamp + nanoseconds, generate md5 checksum,
 			# encode it in base64 and delete spaces
@@ -3105,7 +3106,7 @@ $t"
 	esac
 
 	# Linux: check tts software
-	lb_command_exists espeak-ng || return 2
+	command -v espeak-ng &> /dev/null || return 2
 
 	# search for the current language voice (e.g. check fr-fr then fr)
 	local lg opts=()
@@ -3324,7 +3325,7 @@ case $? in
 		;;
 	*)
 		# check if GNU sed is installed (brew on macOS)
-		if lb_command_exists gsed ; then
+		if command -v gsed &> /dev/null ; then
 			lb__sed=(gsed -i)
 		else
 			# if not, old sed command (default on macOS, may not work properly with regex)
