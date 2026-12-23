@@ -5,11 +5,11 @@
 #                                                      #
 #  Sources: https://github.com/pruje/libbash.sh        #
 #                                                      #
-#  Version 1.26.2 (2026-12-23)                         #
+#  Version 1.26.3 (2026-12-23)                         #
 #                                                      #
 ########################################################
 
-declare -r lb_version=1.26.2
+declare -r lb_version=1.26.3
 
 # Index
 #

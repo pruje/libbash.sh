@@ -1,6 +1,10 @@
 # Changelog
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+# 1.26.3 (2026-12-23)
+## Changes
+- Fixed GitHub workflow for RPM build
+
 # 1.26.2 (2026-12-23)
 ## Changes
 - Improved GitHub workflows
