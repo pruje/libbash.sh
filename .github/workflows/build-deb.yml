@@ -10,7 +10,7 @@ jobs:
 
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Install deb build tools
         run: |
@@ -20,9 +20,12 @@ jobs:
       - name: Set up Debian packaging
         run: |
           APP_NAME=libbash.sh
+          echo "APP_NAME=$APP_NAME" >> $GITHUB_ENV
+
+          INSTALL_DIR=usr/lib/$APP_NAME
+
           # get release version without the "v"
           VERSION="$(echo ${GITHUB_REF##*/} | sed 's/^v//')"
-          INSTALL_DIR=usr/lib/$APP_NAME
 
           mkdir -p debian/source
           
@@ -54,24 +57,25 @@ jobs:
           echo 1.0 > debian/source/format
 
           # Changelog
-          dch --create -v "$VERSION" --package libbash.sh "Release $VERSION"
+          dch --create -v "$VERSION" --package ${APP_NAME} "Release $VERSION"
 
           # Copy files instructions
           cat <<EOF > debian/install
-          *.md usr/lib/$APP_NAME/
-          *.sh usr/lib/$APP_NAME/
-          docs usr/lib/$APP_NAME/
-          locales usr/lib/$APP_NAME/
+          *.md $INSTALL_DIR/
+          *.sh $INSTALL_DIR/
+          docs $INSTALL_DIR/
+          locales $INSTALL_DIR/
           EOF
 
       - name: Build the deb package
         run: |
-          # build without signing
-          dpkg-buildpackage -us -uc
+          # build without signing & rename file without version
+          dpkg-buildpackage -us -uc \
+          && mv ../${APP_NAME}*.deb ../${APP_NAME}.deb
 
       - name: Upload .deb to release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
-          files: ../libbash.sh_*.deb
+          files: ../${{ env.APP_NAME }}.deb
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

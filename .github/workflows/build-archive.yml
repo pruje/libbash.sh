@@ -1,0 +1,28 @@
+name: Build tar.gz archive on release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  build-archive:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Create archive
+        run: |
+          APP_NAME=libbash.sh
+          echo "APP_NAME=$APP_NAME" >> $GITHUB_ENV
+
+          # create archive
+          tar czf /tmp/${APP_NAME}.tar.gz --exclude='.git*' --exclude=tests --transform "s,^\.,${APP_NAME},S" .
+
+      - name: Upload archive to release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: /tmp/${{ env.APP_NAME }}.tar.gz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
