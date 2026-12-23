@@ -119,7 +119,7 @@ lbg__powershell() {
 # Run a command on user DBUS channel
 # lbg__run_dbus COMMAND [ARG...]
 lbg__run_dbus() {
-	local uid=$(lb_current_uid)
+	local uid=$(id -u 2> /dev/null)
 
 	if [ -n "$uid" ] ; then
 		if [ "$uid" != 0 ] ; then
