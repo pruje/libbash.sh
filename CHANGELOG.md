@@ -1,6 +1,10 @@
 # Changelog
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+# 1.26.2 (2026-12-23)
+## Changes
+- Improved GitHub workflows
+
 # 1.26.1 (2026-12-22)
 ## Bugfixes
 - Hide `command -v` output results. This bug had side effects on `lb_df_fstype` results.
